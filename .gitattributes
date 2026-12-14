@@ -1,0 +1,34 @@
+# Normalise text files; keep Unity YAML with LF endings so diffs stay clean across OSes.
+* text=auto
+
+*.cs        text diff=csharp eol=lf
+*.asmdef    text eol=lf
+*.json      text eol=lf
+*.md        text eol=lf
+*.py        text eol=lf
+*.js        text eol=lf
+*.yml       text eol=lf
+
+# Unity serialized assets (Force Text serialization)
+*.unity     text eol=lf
+*.prefab    text eol=lf
+*.asset     text eol=lf
+*.mat       text eol=lf
+*.anim      text eol=lf
+*.controller text eol=lf
+*.meta      text eol=lf
+
+# Binary assets
+*.png       binary
+*.gif       binary
+*.jpg       binary
+*.wav       binary
+*.mp3       binary
+*.ogg       binary
+*.ttf       binary
+*.otf       binary
+*.wasm      binary
+*.data      binary
+*.unityweb  binary
+*.gz        binary
+*.br        binary
