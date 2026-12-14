@@ -3,7 +3,7 @@
 A classic three-reel slot machine built in **Unity 6** with the art provided for the assignment.
 It has smooth, physically-inspired reel motion, a cryptographically secure RNG, payouts that are verified mathematically, and a set of bonus features from classic slots: a progressive jackpot, free spins, anticipation, and slam stop.
 
-<!-- SCREENSHOT -->
+![Three BARs on the payline in the WebGL build: WIN 400 at a bet of 10](Docs/screenshot.png)
 
 ---
 
@@ -85,7 +85,7 @@ The build uses gzip compression **with decompression fallback**, so it also work
 
 ## Opening the project in Unity
 
-1. Install **Unity 6 LTS** (<!-- UNITY_VERSION -->) with **WebGL Build Support**.
+1. Install **Unity 6.3 LTS** (built with `6000.3.30f1`; any 6000.3 patch works) with **WebGL Build Support**.
 2. In Unity Hub choose **Add → Add project from disk** and select this folder.
 3. Open **`Assets/Scenes/SlotMachine.unity`** and press **Play**.
 
@@ -198,6 +198,7 @@ Assets/
 └── UI/                   UI sprites (panels, buttons) and font material presets
 ArtSource/                Original assignment art, untouched
 Build/WebGL/              Playable WebGL build
+Docs/                     README screenshot
 .github/workflows/        Publishes Build/WebGL to GitHub Pages
 Tools/                    Art preparation (Python) and sound synthesis (Node.js) scripts
 ```
