@@ -1,0 +1,54 @@
+# Publishes the committed WebGL build (Build/WebGL) to GitHub Pages, so the game can be
+# played straight from the browser without cloning the repository.
+#
+# One-time setup: repository Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+#
+# The build itself is produced locally in Unity (Tools > Slot Game > Build WebGL) and committed;
+# this workflow only uploads the static files. The build uses gzip with a decompression
+# fallback, so it works on Pages without custom Content-Encoding headers.
+name: Deploy WebGL build to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Build/WebGL/**"
+      - ".github/workflows/deploy-webgl.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time; a newer push supersedes a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Verify the WebGL build is committed
+        run: test -f Build/WebGL/index.html || { echo "Build/WebGL/index.html is missing - build WebGL in Unity and commit it."; exit 1; }
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload WebGL build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: Build/WebGL
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -198,6 +198,7 @@ Assets/
 └── UI/                   UI sprites (panels, buttons) and font material presets
 ArtSource/                Original assignment art, untouched
 Build/WebGL/              Playable WebGL build
+.github/workflows/        Publishes Build/WebGL to GitHub Pages
 Tools/                    Art preparation (Python) and sound synthesis (Node.js) scripts
 ```
 
