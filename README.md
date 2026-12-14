@@ -3,6 +3,8 @@
 A classic three-reel slot machine built in **Unity 6** with the art provided for the assignment.
 It has smooth, physically-inspired reel motion, a cryptographically secure RNG, payouts that are verified mathematically, and a set of bonus features from classic slots: a progressive jackpot, free spins, anticipation, and slam stop.
 
+**Play it in the browser:** https://abhaygarodi.github.io/Unity_Slot_Game/ (or run [`Build/WebGL`](#running-the-webgl-build) locally)
+
 ![Three BARs on the payline in the WebGL build: WIN 400 at a bet of 10](Docs/screenshot.png)
 
 ---
@@ -79,7 +81,7 @@ npx serve Build/WebGL
 
 The build uses gzip compression **with decompression fallback**, so it also works on hosts that don't send `Content-Encoding` headers, such as GitHub Pages or the Python server above.
 
-<!-- PAGES -->
+**Play online:** the same build is published to GitHub Pages at **https://abhaygarodi.github.io/Unity_Slot_Game/** by the workflow in [`.github/workflows/deploy-webgl.yml`](.github/workflows/deploy-webgl.yml).
 
 ---
 
