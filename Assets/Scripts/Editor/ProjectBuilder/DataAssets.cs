@@ -16,12 +16,15 @@ namespace SlotGame.EditorTools
         private const string Folder = "Assets/Data";
         private const string SymbolFolder = Folder + "/Symbols";
 
+        /// <summary>Asset path of the machine configuration the scene is wired to.</summary>
+        public const string ConfigPath = Folder + "/SlotMachineConfig.asset";
+
         public static SlotMachineConfig Create(GameArt art)
         {
             AssetFolders.Ensure(SymbolFolder);
             SymbolDefinition[] symbols = CreateSymbols(art);
 
-            var config = LoadOrCreate<SlotMachineConfig>($"{Folder}/SlotMachineConfig.asset");
+            var config = LoadOrCreate<SlotMachineConfig>(ConfigPath);
             SerializedFields.Edit(config, so =>
             {
                 SerializedFields.SetReferences(so, "symbols", symbols);

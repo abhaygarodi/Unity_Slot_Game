@@ -70,20 +70,64 @@ namespace SlotGame.EditorTools
             AssetDatabase.ImportAsset("Assets/Art", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
             AssetDatabase.ImportAsset("Assets/UI/Sprites", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
 
+            // Open the new scene before creating any asset: switching scenes in Single mode
+            // unloads assets nothing references yet, which would turn a just-created
+            // ScriptableObject reference into null before it is wired into the scene.
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
             GameArt art = GameArt.Load();
             AnimationAssets animations = AnimationAssets.Create(art);
-            SlotMachineConfig config = DataAssets.Create(art);
+            DataAssets.Create(art);
             AssetDatabase.SaveAssets();
+            SlotMachineConfig config = AssetDatabase.LoadAssetAtPath<SlotMachineConfig>(DataAssets.ConfigPath);
 
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             PrefabAssets prefabs = PrefabAssets.Create(art, animations);
             BuildScene(art, animations, config, prefabs);
+            ReportUnassignedReferences(scene);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             ConfigurePlayerSettings();
             AssetDatabase.SaveAssets();
             Debug.Log("[SlotGameProjectBuilder] Scene, prefabs, animations and data generated.");
+        }
+
+        /// <summary>
+        /// Logs a warning for every empty object reference on the game's own components, so a
+        /// wiring mistake shows up in the build log instead of as a NullReferenceException in play.
+        /// </summary>
+        private static void ReportUnassignedReferences(Scene scene)
+        {
+            int missing = 0;
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (MonoBehaviour component in root.GetComponentsInChildren<MonoBehaviour>(true))
+                {
+                    string ns = component.GetType().Namespace;
+                    if (ns == null || !ns.StartsWith("SlotGame"))
+                    {
+                        continue;
+                    }
+
+                    SerializedProperty property = new SerializedObject(component).GetIterator();
+                    while (property.NextVisible(true))
+                    {
+                        if (property.propertyType == SerializedPropertyType.ObjectReference &&
+                            property.objectReferenceValue == null &&
+                            property.name != "m_Script")
+                        {
+                            missing++;
+                            Debug.LogWarning($"[SlotGameProjectBuilder] Unassigned reference: " +
+                                             $"{component.GetType().Name}.{property.propertyPath} on '{component.name}'.");
+                        }
+                    }
+                }
+            }
+
+            if (missing == 0)
+            {
+                Debug.Log("[SlotGameProjectBuilder] All serialized references are assigned.");
+            }
         }
 
         // ----------------------------------------------------------------- scene
