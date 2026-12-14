@@ -8,12 +8,11 @@
 # fallback, so it works on Pages without custom Content-Encoding headers.
 name: Deploy WebGL build to GitHub Pages
 
+# Every push to main redeploys (uploading ~11 MB takes well under a minute). A paths filter
+# would skip the push that creates the branch, leaving the site unpublished.
 on:
   push:
     branches: [main]
-    paths:
-      - "Build/WebGL/**"
-      - ".github/workflows/deploy-webgl.yml"
   workflow_dispatch:
 
 permissions:
