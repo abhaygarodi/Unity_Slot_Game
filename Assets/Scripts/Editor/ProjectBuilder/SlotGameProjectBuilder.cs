@@ -423,6 +423,43 @@ namespace SlotGame.EditorTools
 
             PlayerSettings.SplashScreen.show = false;
             PlayerSettings.SplashScreen.showUnityLogo = false;
+
+            EnsureLegacyInputEnabled();
+        }
+
+        /// <summary>
+        /// The game reads the keyboard through UnityEngine.Input and the EventSystem uses the
+        /// StandaloneInputModule, both of which need the legacy Input Manager. Some Unity 6
+        /// defaults enable only the new Input System package, so the setting is pinned here.
+        /// </summary>
+        /// <remarks>
+        /// "Active Input Handling" has no public scripting API; it is the serialized
+        /// activeInputHandler field of PlayerSettings (0 = Input Manager, 1 = Input System
+        /// package, 2 = both). It is read by the next script compilation and player build.
+        /// </remarks>
+        private static void EnsureLegacyInputEnabled()
+        {
+            const int InputManagerOnly = 0;
+            const int InputSystemOnly = 1;
+
+            Object playerSettings = AssetDatabase
+                .LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")
+                .FirstOrDefault(asset => asset is PlayerSettings);
+            if (playerSettings == null)
+            {
+                Debug.LogWarning("[SlotGameProjectBuilder] PlayerSettings asset not found; " +
+                                 "check that Active Input Handling includes the Input Manager.");
+                return;
+            }
+
+            var serialized = new SerializedObject(playerSettings);
+            SerializedProperty handler = serialized.FindProperty("activeInputHandler");
+            if (handler != null && handler.intValue == InputSystemOnly)
+            {
+                handler.intValue = InputManagerOnly;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                Debug.Log("[SlotGameProjectBuilder] Switched Active Input Handling to the Input Manager.");
+            }
         }
     }
 }
