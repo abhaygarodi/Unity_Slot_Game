@@ -46,7 +46,7 @@ namespace SlotGame.UI
             rulesText.text =
                 $"Line up the same symbol on all {config.ReelCount} reels along the payline to win.\n" +
                 $"{Percent(config.JackpotContributionRate)} of every bet feeds the progressive jackpot.\n" +
-                $"Hit frequency {Percent(report.HitFrequency)}   •   RTP {Percent(report.ReturnToPlayerExcludingJackpot)} + jackpot";
+                $"Hit frequency {Percent(report.HitFrequency)}   |   RTP {Percent(report.ReturnToPlayerExcludingJackpot)} + jackpot";
         }
 
         public void Show()
