@@ -1,16 +1,113 @@
-body { padding: 0; margin: 0 }
-#unity-container { position: absolute }
-#unity-container.unity-desktop { left: 50%; top: 50%; transform: translate(-50%, -50%) }
-#unity-container.unity-mobile { position: fixed; width: 100%; height: 100% }
-#unity-canvas { background: #1F1F20 }
-.unity-mobile #unity-canvas { width: 100%; height: 100% }
-#unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none }
-#unity-logo { width: 154px; height: 130px; background: url('unity-logo-dark.png') no-repeat center }
-#unity-progress-bar-empty { width: 141px; height: 18px; margin-top: 10px; margin-left: 6.5px; background: url('progress-bar-empty-dark.png') no-repeat center }
-#unity-progress-bar-full { width: 0%; height: 18px; margin-top: 10px; background: url('progress-bar-full-dark.png') no-repeat center }
-#unity-footer { position: relative }
-.unity-mobile #unity-footer { display: none }
-#unity-logo-title-footer { float:left; width: 102px; height: 38px; background: url('unity-logo-title-footer.png') no-repeat center }
-#unity-build-title { float: right; margin-right: 10px; line-height: 38px; font-family: arial; font-size: 18px }
-#unity-fullscreen-button { cursor:pointer; float: right; width: 38px; height: 38px; background: url('fullscreen-button.png') no-repeat center }
-#unity-warning { position: absolute; left: 50%; top: 5%; transform: translate(-50%); background: white; padding: 10px; display: none }
+/* Jackpot Slots WebGL page: the game fills the largest 16:9 area of the window (letterboxed). */
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0e0a24;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#game {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+}
+
+#unity-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #241a55;
+  outline: none;
+}
+
+/* Loading screen, shown over the canvas until the game is ready. */
+#loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: linear-gradient(#3a2b86, #120c30);
+  color: #ffd36b;
+}
+
+#loading-title {
+  font-size: clamp(22px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 3px 0 #8a3a12;
+}
+
+#loading-track {
+  width: min(60%, 360px);
+  height: 14px;
+  border: 2px solid #f0a040;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #1a1240;
+}
+
+#loading-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(#ffe08a, #f08a24);
+  transition: width 0.2s ease-out;
+}
+
+#loading-hint {
+  color: #c9c3f0;
+  font-size: 14px;
+}
+
+/* Warning / error messages from the Unity loader. */
+#banner {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80%;
+}
+
+#banner div {
+  margin-bottom: 6px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #1a1240;
+  font-size: 14px;
+}
+
+#banner .banner-warning { background: #ffe08a; }
+#banner .banner-error { background: #ff6b6b; color: #ffffff; }
+
+/* Small fullscreen toggle in the bottom-right corner, over an empty part of the background.
+   Hidden until the game has loaded (the page script then sets display: flex). */
+#fullscreen-button {
+  position: absolute;
+  right: 1.2%;
+  bottom: 2%;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(14, 10, 36, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+#fullscreen-button:hover {
+  opacity: 1;
+}
