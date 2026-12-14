@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  Jackpot Slots WebGL page (custom template: Assets/WebGLTemplates/SlotGame).
+  Unlike Unity's default template, which draws a fixed 1280x720 canvas, this page scales the
+  game to the largest 16:9 area that fits the browser window, so the whole machine is visible
+  on any screen. The game UI itself scales from a 1920x1080 reference (uGUI CanvasScaler).
+-->
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="icon" type="image/png" href="TemplateData/favicon.png">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div id="game">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+      <div id="loading">
+        <div id="loading-title">{{{ PRODUCT_NAME }}}</div>
+        <div id="loading-track"><div id="loading-fill"></div></div>
+        <div id="loading-hint">Loading...</div>
+      </div>
+
+      <div id="banner"></div>
+
+      <button id="fullscreen-button" type="button" title="Fullscreen" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+
+      // Non-fatal warnings fade out after a few seconds; errors stay on screen.
+      function showBanner(message, type) {
+        var banner = document.querySelector("#banner");
+        var line = document.createElement("div");
+        line.className = "banner-" + type;
+        line.textContent = message;
+        banner.appendChild(line);
+        if (type !== "error") {
+          setTimeout(function () { banner.removeChild(line); }, 5000);
+        }
+      }
+
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+        workerUrl: buildUrl + "/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        showBanner: showBanner,
+        // The save game (PlayerPrefs) lives in IndexedDB; persist it automatically on write.
+        autoSyncPersistentDataPath: true,
+      };
+
+      var script = document.createElement("script");
+      script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          document.querySelector("#loading-fill").style.width = (100 * progress) + "%";
+        }).then(function (unityInstance) {
+          document.querySelector("#loading").style.display = "none";
+          canvas.focus();
+          var fullscreenButton = document.querySelector("#fullscreen-button");
+          fullscreenButton.style.display = "flex";
+          fullscreenButton.onclick = function () {
+            unityInstance.SetFullscreen(1);
+          };
+        }).catch(function (message) {
+          showBanner(String(message), "error");
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

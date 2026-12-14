@@ -197,7 +197,8 @@ Assets/
 │   └── Editor/           Import rules, project builder, WebGL build script
 ├── Sounds/               Synthesized sound effects
 ├── Tests/EditMode/       NUnit tests for the core model
-└── UI/                   UI sprites (panels, buttons) and font material presets
+├── UI/                   UI sprites (panels, buttons) and font material presets
+└── WebGLTemplates/       Custom web page: scales the game to fit any browser window at 16:9
 ArtSource/                Original assignment art, untouched
 Build/WebGL/              Playable WebGL build
 Docs/                     README screenshot
