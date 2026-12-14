@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7965451ae4a0f1247969273862a4db70, type: 3}
+  m_Name: SlotMachineConfig
+  m_EditorClassIdentifier: SlotGame::SlotGame.Data.SlotMachineConfig
+  symbols:
+  - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+  - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+  - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+  - {fileID: 11400000, guid: f656ad7c85930b44a8090e4bedb9263c, type: 2}
+  reelStrips:
+  - stops:
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: f656ad7c85930b44a8090e4bedb9263c, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: f656ad7c85930b44a8090e4bedb9263c, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+  - stops:
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: f656ad7c85930b44a8090e4bedb9263c, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: f656ad7c85930b44a8090e4bedb9263c, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+  - stops:
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: f656ad7c85930b44a8090e4bedb9263c, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: f656ad7c85930b44a8090e4bedb9263c, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 40b803681be869c44a0ccb5f4a22ca0f, type: 2}
+    - {fileID: 11400000, guid: 7881f53d766a1f041a384e70775759e0, type: 2}
+    - {fileID: 11400000, guid: 8e58ce41fc2087245878216b6bf14cbe, type: 2}
+  startingCredits: 1000
+  betOptions: 0a000000190000003200000064000000
+  defaultBetIndex: 0
+  jackpotSeed: 1000
+  jackpotContributionRate: 0.02
+  bigWinMultiplier: 20
+  anticipationMinimumMultiplier: 10
